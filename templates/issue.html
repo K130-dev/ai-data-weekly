@@ -1,0 +1,30 @@
+<div class="reader">
+  <aside class="rail">
+    <h1 class="date"><span class="sr-only">AI 数据周刊 </span>$date</h1>
+    <a class="graphic" data-zoom href="$cover_url" aria-label="放大本期封面">$cover</a>
+    <nav aria-label="本期目录">$toc</nav>
+    <button data-copy="./" hidden><svg class="icon" aria-hidden="true"><use href="#link"/></svg><span aria-live="polite">复制链接</span></button>
+  </aside>
+  <div class="articles">
+    $articles
+    <nav class="pagination" aria-label="刊期导航">
+      <span>$previous</span>
+      <a href="../../archive/"><svg aria-hidden="true" class="icon"><use href="#grid"/></svg> 全部归档</a>
+      <span>$following</span>
+    </nav>
+  </div>
+</div>
+<dialog id="viewer" aria-label="高清阅读">
+  <div class="tools">
+    <a id="original" target="_blank" rel="noopener">打开原图 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+    <div>
+      <button id="smaller" aria-label="缩小">−</button>
+      <button id="ratio" title="适合宽度" aria-label="恢复适合宽度"></button>
+      <button id="larger" aria-label="放大">+</button>
+    </div>
+    <button id="close" aria-label="关闭" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+  </div>
+  <div class="stage" tabindex="0" aria-label="图片区域，可用方向键滚动">
+    <img alt="" draggable="false">
+  </div>
+</dialog>
