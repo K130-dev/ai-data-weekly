@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 200" fill="none">
+  <defs>
+    <linearGradient id="ink">
+      <stop stop-color="#154de0" stop-opacity="0"/>
+      <stop offset=".25" stop-color="#154de0" stop-opacity=".55"/>
+      <stop offset=".68" stop-color="#154de0" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#154de0" stop-opacity=".55"/>
+    </linearGradient>
+    <pattern id="dots" x="0" y="0" width="15" height="15" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".85" fill="#537fff" opacity=".35"/>
+    </pattern>
+    <path id="curve" d="M0 138C138 135 159 13 284 48S489 273 691 15"/>
+    <g id="bundle">
+      <use href="#curve"/>
+      <use href="#curve" transform="translate(-2 5) skewY(-.7)"/>
+      <use href="#curve" transform="translate(-4 10) skewY(-1.4)"/>
+      <use href="#curve" transform="translate(-6 15) skewY(-2.1)"/>
+      <use href="#curve" transform="translate(-8 20) skewY(-2.8)"/>
+      <use href="#curve" transform="translate(-10 25) skewY(-3.5)"/>
+    </g>
+  </defs>
+  <path d="M90 0h530v200H90z" fill="url(#dots)"/>
+  <g stroke="url(#ink)" stroke-width=".94">
+    <use href="#bundle"/>
+    <use href="#bundle" transform="translate(-12 30) skewY(-4.2)"/>
+    <use href="#bundle" transform="translate(-24 60) skewY(-8.4)"/>
+    <use href="#bundle" transform="translate(-36 90) skewY(-12.5)"/>
+    <use href="#bundle" transform="translate(-48 120) skewY(-16.4)"/>
+    <use href="#bundle" transform="translate(-60 150) skewY(-20.2)"/>
+    <use href="#bundle" transform="translate(-72 180) skewY(-23.8)"/>
+  </g>
+</svg>
