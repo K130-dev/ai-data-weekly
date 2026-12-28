@@ -191,6 +191,15 @@ body:has(.latest) footer { border: none }
 .editorial h3 { font-size: 17px; color: var(--accent); margin-bottom: 8px }
 .editorial p { max-width: 39em; color: var(--text); font-size: 18px; line-height: 1.95 }
 .editorial p + * { margin-top: 24px }
+#contact { scroll-margin-top: 24px; padding-bottom: 0 }
+.contact-details {
+  display: grid; grid-template-columns: 1fr clamp(240px, 21vw, 288px);
+  gap: clamp(24px, 3vw, 44px); align-items: center;
+}
+.contact-details h3 { font-size: 20px }
+.contact-details p { text-wrap: balance }
+.wechat { display: block; border: 1px solid var(--rule); cursor: zoom-in }
+.wechat:hover { border-color: var(--blue) }
 
 /* Issue */
 .reader { display: grid; grid-template-columns: 23% minmax(0, 1fr); gap: 6%; align-items: start }
@@ -254,6 +263,8 @@ html:has(dialog[open]) { overflow: hidden }
   .brand span { font-size: 15px }
 }
 @media (max-width: 900px) {
+  .contact-details { grid-template-columns: 1fr }
+  .wechat { width: min(100%, 288px) }
   .brand span { display: none }
   .mast .wrap { min-height: 74px }
   .intro p { text-wrap: pretty }
@@ -306,6 +317,8 @@ html:has(dialog[open]) { overflow: hidden }
   .editorial { display: block; padding-block: 30px }
   .editorial h2 { margin-bottom: 18px; font-size: 21px }
   .editorial p { font-size: 16px }
+  .contact-details h3 { font-size: 18px }
+  .wechat { justify-self: center }
   .rail nav { display: block }
   .rail nav a { padding-block: 13px }
   .rail nav a > span:last-child { margin-top: 1px }
