@@ -8,10 +8,33 @@
     "image": "news.png",
     "alt": "按 12 月 13 日、14 日、17 日梳理议员问询和企业回应，对照 Surge AI、Mercor、AfterQuery、Turing 与 micro1 五家供应商的公开状态。议员问询尚非统一禁售令。",
     "sources": [
-      {"name": "Forbes · 8 月报道", "url_pending": true},
-      {"name": "Business Insider · 12 月 14 日报道", "url_pending": true},
-      {"name": "Mercor · 12 月 17 日官方声明", "url_pending": true},
-      {"name": "micro1 · 12 月 11 日公司声明", "url_pending": true}
+      {
+        "name": "Business Insider 报道",
+        "url": "https://www.businessinsider.com/surge-ai-scales-back-china-work-us-data-backlash-2026-12"
+      },
+      {
+        "name": "Mercor 声明",
+        "url": "https://www.mercor.com/blog/update-from-mercor-december-17/"
+      },
+      {
+        "name": "议员问询公告",
+        "url": "https://gottheimer.house.gov/posts/release-gottheimer-fong-demand-answers-from-ai-data-companies-on-reported-sales-to-china"
+      },
+      {
+        "name": "Forbes 背景报道",
+        "url": "https://tollbit.forbes.com/sites/annatong/2026/08/05/silicon-valleys-other-china-problem-its-training-their-ai/"
+      },
+      {
+        "name": "micro1 声明",
+        "url": "https://www.micro1.ai/blog/american-data"
+      }
+    ],
+    "companies": [
+      "Surge AI",
+      "Mercor"
+    ],
+    "topics": [
+      "数据供应"
     ]
   },
   "research": {
@@ -20,7 +43,17 @@
     "image": "research.png",
     "alt": "代码更适合控制、编辑与复现。逼真外观、复杂自然运动与未见内容仍依赖扩散模型。图中比较了游戏事件重建、指令跟随、新视角生成和迭代成本。",
     "sources": [
-      {"name": "NVlabs / Sana · 12 月 7 日原文", "url_pending": true}
+      {
+        "name": "NVIDIA Sana 研究项目",
+        "url": "https://nvlabs.github.io/Sana/Can-LLMs-Replace-Video-Diffusion/"
+      }
+    ],
+    "companies": [
+      "NVIDIA"
+    ],
+    "topics": [
+      "测评",
+      "视频生成"
     ]
   }
 }

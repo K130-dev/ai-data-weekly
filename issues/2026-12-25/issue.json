@@ -8,9 +8,28 @@
     "image": "news.png",
     "alt": "OpenAI 首期嵌入式评测伙伴包括 Apollo Research、METR、Goodfire 和 Transluce。Redwood Research 曾参与内部试点。Epoch AI、Artificial Analysis 和 ARC Prize Foundation 分别参与过发布前测试，这些案例来自不同轮次的合作。",
     "sources": [
-      {"name": "OpenAI · 2026 年 11 月 16 日公告"},
-      {"name": "HF 图谱"},
-      {"name": "相关机构官网"}
+      {
+        "name": "OpenAI 首期协议",
+        "url": "https://openai.com/index/our-first-phase-of-embedded-assessments/"
+      },
+      {
+        "name": "Hugging Face 评测生态图谱",
+        "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem"
+      },
+      {
+        "name": "评测机构目录",
+        "url": "https://hfpolicy-ai-evaluator-rolodex.static.hf.space/"
+      },
+      {
+        "name": "OpenAI 外部测试机制",
+        "url": "https://openai.com/index/strengthening-safety-with-external-testing/"
+      }
+    ],
+    "companies": [
+      "OpenAI"
+    ],
+    "topics": [
+      "测评"
     ]
   },
   "research": {
@@ -19,7 +38,16 @@
     "image": "research.png",
     "alt": "编程评测示例中，标注员 C 漏掉 7 道好题、误收 9 道坏题，E 漏掉 15 道好题、误收 1 道坏题。四种编程语言的无效题中，超过一半涉及测试质量。团队结合复审轮次与错误类型排查返工原因，在提交前由模型提示可预测的错误，最后由人工复审。",
     "sources": [
-      {"name": "Snorkel AI · 2026 年 12 月 22 日原文"}
+      {
+        "name": "Snorkel AI 专家数据质检原文",
+        "url": "https://snorkel.ai/blog/expert-data-quality-monitoring/"
+      }
+    ],
+    "companies": [
+      "Snorkel AI"
+    ],
+    "topics": [
+      "质检"
     ]
   }
 }

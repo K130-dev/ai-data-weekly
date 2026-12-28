@@ -21,7 +21,8 @@ button { padding: 0; border: 0; color: inherit; background: none; font: inherit;
 button:disabled { opacity: .45; cursor: default }
 :focus-visible { outline: 3px solid #537fff; outline-offset: 4px }
 img { display: block; width: 100%; height: auto }
-[hidden], .symbols { display: none }
+[hidden] { display: none !important }
+.symbols { display: none }
 .wrap { width: min(1160px, 89%); margin-inline: auto }
 .icon {
   width: 1.2em; height: 1.2em; stroke: currentColor; stroke-width: 1.8;
@@ -124,6 +125,46 @@ main:has(> .intro:last-child) { padding-bottom: 0 }
 body:has(.latest) footer { border: none }
 
 /* Archive */
+.archive-count { font-size: 14px; color: var(--text); font-variant-numeric: tabular-nums }
+.filter-modes {
+  display: flex; gap: clamp(24px, 3.5vw, 52px); border-bottom: 1px solid var(--rule);
+}
+.filter-modes button {
+  position: relative; display: inline-flex; align-items: center; gap: 10px;
+  padding: 8px 2px 14px; color: var(--text); font-size: 16px; font-weight: 550;
+}
+.filter-modes button[aria-controls]::after {
+  content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.filter-modes button[aria-expanded=true]::after { transform: translateY(2px) rotate(225deg) }
+.filter-modes button:is(:hover, [aria-pressed=true], [aria-expanded=true]) { color: var(--blue) }
+.filter-modes button:is([aria-pressed=true], [aria-expanded=true])::before {
+  content: ""; position: absolute; inset: auto 0 -1px; height: 3px; background: var(--blue);
+}
+.filter-panel {
+  display: grid; gap: 14px; padding-block: 22px; border-bottom: 1px solid var(--rule);
+  max-height: max(220px, 40vh); overflow-y: auto;
+}
+.filter-panel button:focus-visible { outline-offset: -2px }
+.filter-group { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: start }
+.filter-group > :first-child {
+  display: inline-flex; align-items: center; gap: 9px; min-height: 36px;
+  justify-self: start; font-size: 15px; font-weight: 600; overflow-wrap: anywhere;
+}
+.filter-group > button::after {
+  content: ""; width: 6px; height: 6px; transform: rotate(45deg);
+  border: solid currentColor; border-width: 1.5px 1.5px 0 0;
+}
+.filter-group > button:is(:hover, [aria-pressed=true]) { color: var(--blue) }
+.filter-group > button[aria-pressed=true] { text-decoration: underline; text-underline-offset: 5px }
+.filter-group > div { display: flex; flex-wrap: wrap; gap: 9px }
+.filter-group > div button {
+  padding: 6px 16px; min-height: 36px; border-radius: 4px; color: var(--text);
+  font-size: 15px; font-weight: 500; line-height: 1.45; overflow-wrap: anywhere; background: #f0f2f6;
+}
+.filter-group > div button:hover { color: var(--blue); background: #e5ecff }
+.filter-group > div button[aria-pressed=true] { color: white; background: var(--blue) }
 .previous { margin-top: 72px }
 .previous .section-title { margin-bottom: 0 }
 .year h2 { margin-top: 36px; font: 600 21px var(--mono); color: var(--blue) }
@@ -131,7 +172,7 @@ body:has(.latest) footer { border: none }
   display: grid; grid-template-columns: 19% 1fr auto; gap: 4%; align-items: center;
   padding-block: 32px;
 }
-.issue-row + .issue-row, .year + .year { border-top: 1px solid var(--rule) }
+.issue-row:not([hidden]) ~ .issue-row, .year:not([hidden]) ~ .year { border-top: 1px solid var(--rule) }
 .issue-row > div { display: grid; gap: 11px }
 .issue-row > div a:not(.date) {
   display: flex; align-items: baseline; gap: 24px; font-size: clamp(18px, 1.6vw, 22px);
@@ -287,6 +328,13 @@ html:has(dialog[open]) { overflow: hidden }
   .mast nav a { padding-block: 4px 11px }
   .mast nav a[aria-current]::after { height: 2px }
   .latest small { display: none }
+  .archive-count { font-size: 13px }
+  .filter-modes button { font-size: 15px; padding-block: 6px 12px }
+  .filter-panel { padding-block: 16px; gap: 10px }
+  .filter-group { grid-template-columns: 80px minmax(0, 1fr) }
+  .filter-group > :first-child { font-size: 14px; gap: 6px }
+  .filter-group > div { gap: 6px }
+  .filter-group > div button { font-size: 14px; padding-inline: 8px }
   .reader .rail nav { margin-top: 14px }
 }
 @media (max-width: 350px) {

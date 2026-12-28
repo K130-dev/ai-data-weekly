@@ -1,8 +1,46 @@
 # AI Data Weekly · AI 数据周刊
 
-一份专注于 AI 数据产业与技术研究的独立中文周刊。每周精选一篇行业新闻、一篇技术研究，读者可直接查看高清信息图，再从图下的原始信源继续阅读。
+每周一篇行业报道，一篇技术精读。我们关注 AI 训练数据从哪里来、专家如何把关标注质量，以及谁在评测模型。
 
 [在线阅读](https://k130-dev.github.io/ai-data-weekly/) · [往期归档](https://k130-dev.github.io/ai-data-weekly/archive/) · [Codex 维护约定](AGENTS.md)
+
+点击标题可打开高清信息图，每篇下方的参考资料可追溯到原始报道、机构声明和研究项目。
+
+## 2026.12.25 ｜ 谁在为 OpenAI 做外部评测？
+
+[<img src="./issues/2026-12-25/cover.png" width="520" alt="12 月 25 日刊封面，OpenAI 外部评测与 Snorkel AI 专家质检">](./issues/2026-12-25/cover.png)
+
+### 行业 · [OpenAI 外部评测的 8 家机构如何分工？](./issues/2026-12-25/news.png)
+
+有的评测团队可以查阅训练记录，追踪模型的异常行为。有的团队在模型发布前，用自己的题库测试它的推理能力。这张图梳理了两种合作方式，以及 8 家机构各自负责的工作。
+
+[OpenAI 首期协议](https://openai.com/index/our-first-phase-of-embedded-assessments/) · [Hugging Face 评测生态图谱](https://huggingface.co/blog/mapping-evaluation-ecosystem) · [评测机构目录](https://hfpolicy-ai-evaluator-rolodex.static.hf.space/) · [OpenAI 外部测试机制](https://openai.com/index/strengthening-safety-with-external-testing/)
+
+### 技术 · [Snorkel AI 如何监控专家标注质量？](./issues/2026-12-25/research.png)
+
+两位专家的验收率都是 84%，一人漏掉了 7 道好题，另一人却漏掉了 15 道。沿着复审记录往回查，怎样区分个人误判和评分规则带来的问题？
+
+[Snorkel AI 专家数据质检原文](https://snorkel.ai/blog/expert-data-quality-monitoring/)
+
+---
+
+## 2026.12.19 ｜ 两大 AI 数据商撤出中国
+
+[<img src="./issues/2026-12-19/cover.png" width="520" alt="12 月 19 日刊封面，Surge AI 与 Mercor 的退出安排及 NVIDIA 视频生成测评">](./issues/2026-12-19/cover.png)
+
+### 行业 · [Surge AI 与 Mercor 披露了哪些退出安排？](./issues/2026-12-19/news.png)
+
+从媒体报道、美国议员问询到企业回应，按时间线区分各方提出的问题和企业已确认的安排，并对照五家数据服务商的客户关系与业务状态。
+
+[Business Insider 报道](https://www.businessinsider.com/surge-ai-scales-back-china-work-us-data-backlash-2026-12) · [Mercor 声明](https://www.mercor.com/blog/update-from-mercor-december-17/) · [议员问询公告](https://gottheimer.house.gov/posts/release-gottheimer-fong-demand-answers-from-ai-data-companies-on-reported-sales-to-china) · [Forbes 背景报道](https://tollbit.forbes.com/sites/annatong/2026/08/05/silicon-valleys-other-china-problem-its-training-their-ai/) · [micro1 声明](https://www.micro1.ai/blog/american-data)
+
+### 技术 · [大语言模型能替代视频扩散模型吗？](./issues/2026-12-19/research.png)
+
+让大语言模型写代码来生成视频，哪些画面更容易控制，哪些动作依然难以还原？从视频重建、生成和效率三个角度，读懂 NVIDIA Sana 团队的对比实验。
+
+[NVIDIA Sana 研究项目](https://nvlabs.github.io/Sana/Can-LLMs-Replace-Video-Diffusion/)
+
+---
 
 ## 在本地阅读
 
@@ -38,6 +76,8 @@ python3 -m http.server 4173 --directory dist --bind 127.0.0.1
     "image": "news.png",
     "summary": "可选的首页导读",
     "alt": "可选的新闻图文字说明",
+    "companies": ["公司甲", "公司乙"],
+    "topics": ["数据供应"],
     "sources": [{"name": "来源名称与文章标题", "url": "https://example.org/news"}]
   },
   "research": {
@@ -45,10 +85,18 @@ python3 -m http.server 4173 --directory dist --bind 127.0.0.1
     "image": "research.png",
     "summary": "可选的首页导读",
     "alt": "可选的研究图文字说明",
+    "companies": ["公司丙"],
+    "topics": ["质检"],
     "sources": [{"name": "研究机构与原文标题", "url": "https://example.org/study"}]
   }
 }
 ```
+
+每篇的 `companies` 只列报道或研究的主体公司，使用统一的标准名称。文中提及的客户、合作机构、对比对象和信源媒体不自动收录。没有明确主体时可省略。在 `topics` 中列出这一篇的核心主题，例如「测评」「质检」。
+
+归档页按文章筛选。点「按公司选」或「按主题选」展开对应标签，点分组名称可查看整组文章。每次选择一个标签，再点一次取消。切换筛选方式会清除原选择，点「全部」恢复完整目录并收起标签。
+
+构建时自动汇总各篇的标签。只有需要调整分组时才修改 [issues/filters.json](issues/filters.json)。`companies` 和 `topics` 都按分组名称列出标签。新公司未归类时显示在「其他公司」下。主题默认列在一起，需要分组时可沿用公司的写法，例如 `"topics": {"数据生产": ["数据供应", "质检"]}`。未分组的主题仍会显示，未被文章使用的标签和空分组会自动隐藏。
 
 每篇支持多条来源。尚未取得网址时，预览版可省略该条的 `url`，只展示来源名。连名称也未明确时使用空数组。请勿推测或拼接原文地址。预览版带有 `noindex` 标记，仍应仅在受控环境中查看。
 
@@ -56,9 +104,9 @@ python3 -m http.server 4173 --directory dist --bind 127.0.0.1
 
 | 路径 | 用途 |
 | --- | --- |
-| `issues/` | 每期三张正式原图和一份元数据 |
+| `issues/` | 按期保存原图与元数据，filters.json 维护公司与主题分组 |
 | `templates/` | 公用页头、页脚、各页面及可复用片段 |
-| `assets/` | 站点样式、标识、线条插图、复制链接与高清阅读脚本 |
+| `assets/` | 站点样式、标识、线条插图、归档筛选、复制链接与高清阅读脚本 |
 | `scripts/build.py` | 校验数据、生成静态页面、原样复制图片 |
 | `tests/` | 离线检查单期、多期、跨年导航与错误输入 |
 | `dist/` | 每次成功构建后替换的本地产物，已从版本管理中排除 |

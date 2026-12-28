@@ -1,4 +1,14 @@
 <div class="section-title">
   <h1>往期归档 <small lang="en">Archive</small></h1>
+  <span class="archive-count" role="status">$count</span>
+</div>
+<div class="archive-filter" role="group" aria-label="筛选文章" hidden>
+  <div class="filter-modes">
+    <button type="button" data-mode="all" aria-pressed="true">全部</button>
+    <button type="button" data-mode="companies" aria-controls="companies" aria-expanded="false">按公司选</button>
+    <button type="button" data-mode="topics" aria-controls="topics" aria-expanded="false">按主题选</button>
+  </div>
+  <div id="companies" class="filter-panel" hidden>$companies</div>
+  <div id="topics" class="filter-panel" hidden>$topics</div>
 </div>
 $years

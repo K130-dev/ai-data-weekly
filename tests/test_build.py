@@ -43,6 +43,45 @@ class IssueTests(unittest.TestCase):
         self.assertNotIn('class="previous"', build.home(issue, []))
         self.assertNotIn("下一期", build.reader([issue], 0))
         self.assertNotIn("上一期", build.reader([issue], 0))
+        self.assertEqual(build.filter_panel([issue], "topics", {}), "")
+
+    def test_archive_groups_only_featured_companies_and_deduplicates_topics(self):
+        folder, data = self.fixture()
+        data["news"].update(companies=["OpenAI"], topics=["测评"])
+        data["research"].update(companies=["NVIDIA"], topics=[" 测评", "视频生成", "测评"])
+        self.save(folder, data)
+        issue = build.read_issue(folder)
+        groups = {"模型公司": ["OpenAI", "NVIDIA"], "数商公司": ["Mercor"]}
+        firms = build.filter_panel([issue], "companies", groups)
+        self.assertIn('data-filter="[&quot;OpenAI&quot;, &quot;NVIDIA&quot;]">模型公司', firms)
+        self.assertNotIn("数商公司", firms)
+        self.assertNotIn("Mercor", firms)
+        topics = build.filter_panel([issue], "topics", {"模型能力": ["测评"]})
+        self.assertEqual(topics.count(">测评</button>"), 1)
+        self.assertIn(">模型能力</button>", topics)
+        self.assertIn("其他主题", topics)
+        self.assertIn(">视频生成</button>", topics)
+        rows = build.issue_rows([issue], "../")
+        self.assertIn('data-companies="[&quot;OpenAI&quot;]"', rows)
+        self.assertIn('data-topics="[&quot;测评&quot;, &quot;视频生成&quot;]"', rows)
+
+    def test_archive_tag_validation_and_escaping(self):
+        folder, data = self.fixture()
+        for field, invalid in (("companies", "Mercor"), ("topics", [" "]), ("topics", [42])):
+            with self.subTest(field=field, invalid=invalid), self.assertRaises(ValueError):
+                data["news"][field] = invalid
+                self.save(folder, data)
+                build.read_issue(folder)
+            del data["news"][field]
+        data["news"].update(companies=["A&B"], topics=["<topic>"])
+        self.save(folder, data)
+        issue = build.read_issue(folder)
+        firms = build.filter_panel([issue], "companies", {})
+        topics = build.filter_panel([issue], "topics", {})
+        self.assertIn("其他公司", firms)
+        self.assertIn("A&amp;B", firms)
+        self.assertIn("&lt;topic&gt;", topics)
+        self.assertNotIn("<topic>", topics)
 
     def test_year_change_navigation_links_and_escaping(self):
         a, _ = self.fixture("1999-12-20", "1999-12-26")

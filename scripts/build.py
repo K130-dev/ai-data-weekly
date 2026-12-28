@@ -38,6 +38,16 @@ def link(value):
     return escape(value)
 
 
+def tags(values):
+    if not isinstance(values, list) or any(not isinstance(v, str) or not v.strip() for v in values):
+        raise ValueError("公司和主题标签应为非空字符串组成的列表")
+    return list(dict.fromkeys(v.strip() for v in values))
+
+
+def tag_data(values):
+    return escape(json.dumps(values, ensure_ascii=False))
+
+
 def dimensions(path):
     """Read only headers. Reserve page space before loading the original files."""
     with path.open("rb") as image:
@@ -100,6 +110,8 @@ def read_issue(folder, strict=False):
         section["title"] = escape(required(section, "title"))
         section["summary"] = escape(section.get("summary", "").strip())
         section["alt"] = escape(section.get("alt", "").strip()) or section["summary"] or section["title"]
+        for field in ("companies", "topics"):
+            section[field] = tags(section.get(field, []))
         sources = section["sources"]
         if not isinstance(sources, list) or (strict and not sources):
             raise ValueError(f"请检查 {key}.sources，正式构建至少需要一条信源")
@@ -127,10 +139,40 @@ def label(key):
 
 
 def issue_rows(issues, base):
+    def attributes(section):
+        return f'data-companies="{tag_data(section["companies"])}" data-topics="{tag_data(section["topics"])}"'
+
     return "".join(render(
         "row", url=f'{base}issues/{issue["slug"]}/', date=issue["date"],
         cover=image(issue, base, "", "lazy"), news=issue["news"]["title"],
-        research=issue["research"]["title"]) for issue in issues)
+        research=issue["research"]["title"], news_tags=attributes(issue["news"]),
+        research_tags=attributes(issue["research"])) for issue in issues)
+
+
+def filter_panel(issues, field, categories):
+    """Only show tags used by at least one story. Keep new tags discoverable."""
+    remaining = dict.fromkeys(tag for issue in issues for key in SECTIONS
+                              for tag in issue[key][field])
+    rows = []
+
+    def button(label, values):
+        return (f'<button type="button" data-field="{field}" data-filter="{tag_data(values)}">'
+                f'{escape(label)}</button>')
+
+    def row(heading, names):
+        buttons = "".join(button(name, [name]) for name in names)
+        rows.append(f'<div class="filter-group">{heading}<div>{buttons}</div></div>')
+
+    for category, choices in categories.items():
+        names = [name for name in tags(choices) if name in remaining]
+        if names:
+            row(button(category, names), names)
+            for name in names:
+                del remaining[name]
+    if remaining:
+        title = "其他公司" if field == "companies" else ("其他主题" if rows else "内容主题")
+        row(f"<span>{title}</span>", remaining)
+    return "".join(rows)
 
 
 def home(latest, older):
@@ -211,7 +253,12 @@ def build(out, issues, site_url=""):
     years = []
     for year, group in groupby(issues, key=lambda x: x["slug"][:4]):
         years.append(f'<section class="year"><h2>{year}</h2>{issue_rows(group, "../")}</section>')
-    page("archive/", "往期归档 · AI Data Weekly", render("archive", years="".join(years)))
+    groups = json.loads((ROOT / "issues/filters.json").read_text(encoding="utf-8"))
+    archive = render("archive", years="".join(years),
+                     companies=filter_panel(issues, "companies", groups["companies"]),
+                     topics=filter_panel(issues, "topics", groups["topics"]),
+                     count=f"{len(issues)} 期 · {len(issues) * len(SECTIONS)} 篇")
+    page("archive/", "往期归档 · AI Data Weekly", archive)
     page("about/", "关于周刊 · AI Data Weekly", render("about"))
     for i, issue in enumerate(issues):
         path = f'issues/{issue["slug"]}/'
