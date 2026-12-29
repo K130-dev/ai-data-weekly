@@ -42,6 +42,42 @@
 
 ---
 
+## 2026.12.15 ｜ Google 发布 Gemini Decision 2
+
+[<img src="./issues/2026-12-15/cover.png" width="520" alt="12 月 15 日刊封面，Gemini Decision 2 多模态评分与第一视角视频筛选">](./issues/2026-12-15/cover.png)
+
+### 行业 · [Google 发布多模态评分模型 Gemini Decision 2](./issues/2026-12-15/news.png)
+
+画面里有火焰吗？这段视频属于哪一类？动作有多激烈？Google 用同一段视频演示三种提问方式，并介绍 YouTube 如何把校准后的概率用于推荐。
+
+[Google 发布公告](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/)
+
+### 技术 · [TwelveLabs 从 100 小时第一视角视频中筛出 52 段用于动作描述评测](./issues/2026-12-15/research.png)
+
+两个模型如何区分拍摄者的前臂和入镜的旁人？经过联合复核和去重，52 段视频中有 42 段在首轮人工审查中获认可。拖地镜头暴露了筛选规则的一个盲点。
+
+[TwelveLabs 实验原文](https://www.twelvelabs.io/research/egocentric-data-filtering) · [研究目录](https://www.twelvelabs.io/research)
+
+---
+
+## 2026.12.08 ｜ AI 训练岗位，前五家平台占四成
+
+[<img src="./issues/2026-12-08/cover.png" width="520" alt="12 月 8 日刊封面，AI 训练岗位分布与 Seedream 5.5 图像质量评测">](./issues/2026-12-08/cover.png)
+
+### 行业 · [11 月底，59 家平台共有 4,621 个 AI 训练岗位在招](./issues/2026-12-08/news.png)
+
+据 AITraining.jobs 统计，前五家平台占在招条目的 40.9%。全部条目中，79.8% 列出了时薪，这些岗位的时薪中位数为 40 美元。
+
+[AITraining.jobs 11 月招聘月报](https://aitraining.jobs/research/monthly/2026-11)
+
+### 技术 · [字节跳动公布 Seedream 5.5 评测结果，专家如何评价图像真实感与文字准确性？](./issues/2026-12-08/research.png)
+
+只给文字时，专家认为 Seedream 5.5 的画面更真实。给定原图后，他们更偏好 Nano Banana 2.1。两种任务中，专家都更认可 Seedream 5.5 的文字结构。
+
+[字节跳动 Seed 11 月 9 日原文（延伸阅读）](https://seed.bytedance.com/zh/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5)
+
+---
+
 ## 在本地阅读
 
 使用 Python 3.10 或更新版本，无需安装依赖。在仓库根目录运行以下命令。

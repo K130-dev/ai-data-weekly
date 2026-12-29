@@ -1,0 +1,40 @@
+{
+  "start": "2026-12-02",
+  "end": "2026-12-08",
+  "cover": "cover.png",
+  "news": {
+    "title": "11 月底，59 家平台共有 4,621 个 AI 训练岗位在招",
+    "summary": "据 AITraining.jobs 统计，前五家平台占在招条目的 40.9%。公开时薪的岗位中，报价中位数为每小时 40 美元。",
+    "image": "news.png",
+    "alt": "11 月新发布 2,120 条招聘信息，11 月 30 日仍开放 4,621 条，每条可招多人。Invisible、SuperAnnotate 和 Alignerr 分别占在招条目的 11.5%、9.0% 和 8.0%。79.8% 的条目列出时薪，报价不等于实际收入。",
+    "sources": [
+      {
+        "name": "AITraining.jobs · 2026 年 11 月招聘月报",
+        "url": "https://aitraining.jobs/research/monthly/2026-11"
+      }
+    ],
+    "companies": [],
+    "topics": [
+      "招聘与薪酬"
+    ]
+  },
+  "research": {
+    "title": "字节跳动公布 Seedream 5.5 评测结果，专家如何评价图像真实感与文字准确性？",
+    "summary": "11 月 9 日延伸阅读。只给文字时，专家更认可 Seedream 5.5 的画面真实感。给定原图后，专家更偏好 Nano Banana 2.1。",
+    "image": "research.png",
+    "alt": "在 MagicArena 的对比中，Seedream 5.5 相对 Nano Banana 2.1 的真实感偏好分在文生图时为 +21.79%，图生图时为 −6.18%。两项任务的文字结构偏好均偏向 5.5。与 Seedream 5.0 Pro 相比，5.5 的严重文字错误率从 2.8% 降至 0.4%，轻微错误率从 2.6% 降至 1.7%。",
+    "sources": [
+      {
+        "name": "字节跳动 Seed · 11 月 9 日原文（延伸阅读）",
+        "url": "https://seed.bytedance.com/zh/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5"
+      }
+    ],
+    "companies": [
+      "字节跳动"
+    ],
+    "topics": [
+      "测评",
+      "图像生成"
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "start": "2026-12-09",
+  "end": "2026-12-15",
+  "cover": "cover.png",
+  "news": {
+    "title": "Google 发布多模态评分模型 Gemini Decision 2",
+    "summary": "Google 称，开发者可对同一段视频一次提出数百道预设问题，模型会返回各选项的概率。",
+    "image": "news.png",
+    "alt": "Google 用三道题演示如何判断画面中是否有火焰、视频属于哪一类、动作有多激烈。YouTube 将校准后的概率作为推荐系统的质量信号之一。300 亿次以上是接口上线以来的累计判断次数，数百题是新版模型对单份输入可接收的题量。",
+    "sources": [
+      {
+        "name": "Google · Gemini Decision 2 发布公告",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+      }
+    ],
+    "companies": [
+      "Google"
+    ],
+    "topics": [
+      "视频理解",
+      "多模态评分"
+    ]
+  },
+  "research": {
+    "title": "TwelveLabs 从 100 小时第一视角视频中筛出 52 段用于动作描述评测",
+    "summary": "TwelveLabs 先检查画质、隐私和动作连续性，再按任务去重。两个模型联合复核后，哪些片段仍让人工审查员存疑？",
+    "image": "research.png",
+    "alt": "100 小时视频通过画质与隐私检查后剩 60.3 小时，其中 31.7 小时可截出连续 90 秒的片段，按任务去重后剩 4.4 小时。153 段候选中，67 段通过 Pegasus 和 Arkle 1.0 联合复核。去掉 15 段近似片后，人工首轮接受 42 段、存疑 7 段、拒绝 3 段。",
+    "sources": [
+      {
+        "name": "TwelveLabs · 第一视角视频筛选实验原文",
+        "url": "https://www.twelvelabs.io/research/egocentric-data-filtering"
+      },
+      {
+        "name": "TwelveLabs · 研究目录",
+        "url": "https://www.twelvelabs.io/research"
+      }
+    ],
+    "companies": [
+      "TwelveLabs"
+    ],
+    "topics": [
+      "质检",
+      "测评",
+      "视频理解"
+    ]
+  }
+}

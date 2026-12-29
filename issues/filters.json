@@ -1,6 +1,6 @@
 {
   "companies": {
-    "模型公司": ["OpenAI", "NVIDIA"],
+    "模型公司": ["OpenAI", "NVIDIA", "Google", "TwelveLabs", "字节跳动"],
     "数商公司": ["Mercor", "Surge AI", "Snorkel AI"]
   },
   "topics": {}
