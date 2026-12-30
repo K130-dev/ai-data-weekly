@@ -175,7 +175,7 @@ def filter_panel(issues, field, categories):
     return "".join(rows)
 
 
-def home(latest, older):
+def home(latest):
     url = f'issues/{latest["slug"]}/'
     stories = []
     for key in SECTIONS:
@@ -183,10 +183,7 @@ def home(latest, older):
         summary = f'<p>{section["summary"]}</p>' if section["summary"] else ""
         stories.append(f'<a class="story {key}" href="{url}#{key}">{label(key)}'
                        f'{icon("right")}<h2>{section["title"]}</h2>{summary}</a>')
-    previous = ""
-    if older:
-        previous = render("previous", rows=issue_rows(older[:3], "./"))
-    return render("index", date=latest["date"], url=url, previous=previous,
+    return render("index", date=latest["date"], url=url,
                   cover=image(latest, "./", f'{latest["date"]} 封面 · {latest["news"]["title"]}'),
                   stories="\n".join(stories))
 
@@ -249,7 +246,7 @@ def build(out, issues, site_url=""):
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "index.html").write_text(html, encoding="utf-8")
 
-    page("", BRAND, home(latest, issues[1:]), latest)
+    page("", BRAND, home(latest), latest)
     years = []
     for year, group in groupby(issues, key=lambda x: x["slug"][:4]):
         years.append(f'<section class="year"><h2>{year}</h2>{issue_rows(group, "../")}</section>')
