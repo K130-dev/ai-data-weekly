@@ -348,6 +348,8 @@ html:has(dialog[open]) { overflow: hidden }
 }
 @media (max-width: 350px) {
   .brand span { display: none }
+  .latest .section-title { gap: 7px }
+  .latest .date { font-size: 12px }
   .actions { gap: 18px }
   .tools a .icon { display: none }
   .primary { gap: 16px }

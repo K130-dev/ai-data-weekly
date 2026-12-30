@@ -79,13 +79,27 @@ def dimensions(path):
     raise ValueError(f"图片格式错误，请使用原始 PNG、JPEG 或 WebP 文件 {path.name}")
 
 
-def read_issue(folder, strict=False):
-    data = json.loads((folder / "issue.json").read_text(encoding="utf-8"))
+def date_range(data):
+    if not isinstance(data, dict):
+        raise ValueError("请使用 start 和 end 填写起止日期")
     start = date.fromisoformat(required(data, "start"))
     end = date.fromisoformat(required(data, "end"))
-    if (folder.name != end.isoformat() or data["start"] != start.isoformat()
-            or data["end"] != end.isoformat() or start > end):
-        raise ValueError("请核对起止日期，目录名应为结束日期 YYYY-MM-DD")
+    if data["start"] != start.isoformat() or data["end"] != end.isoformat() or start > end:
+        raise ValueError("请核对起止日期，日期格式应为 YYYY-MM-DD")
+    return start, end
+
+
+def read_issue(folder, strict=False):
+    data = json.loads((folder / "issue.json").read_text(encoding="utf-8"))
+    start, end = date_range(data)
+    if start.weekday() != 0 or (end - start).days != 6:
+        raise ValueError("刊期应从周一开始，在同一周的周日结束")
+    # Published links keep their original cover date after a calendar correction.
+    cover_end = end
+    if "cover_dates" in data:
+        _, cover_end = date_range(data["cover_dates"])
+    if folder.name != cover_end.isoformat():
+        raise ValueError("目录名应为封面结束日期 YYYY-MM-DD")
     data["date"] = start.strftime("%Y.%m.%d") + " — " + end.strftime(
         "%m.%d" if start.year == end.year else "%Y.%m.%d")
     data["slug"] = folder.name
@@ -248,7 +262,7 @@ def build(out, issues, site_url=""):
 
     page("", BRAND, home(latest), latest)
     years = []
-    for year, group in groupby(issues, key=lambda x: x["slug"][:4]):
+    for year, group in groupby(issues, key=lambda x: x["end"][:4]):
         years.append(f'<section class="year"><h2>{year}</h2>{issue_rows(group, "../")}</section>')
     groups = json.loads((ROOT / "issues/filters.json").read_text(encoding="utf-8"))
     archive = render("archive", years="".join(years),
@@ -265,6 +279,14 @@ def build(out, issues, site_url=""):
             shutil.copyfile(original, out / path / name)
 
 
+def order_issues(issues):
+    ordered = sorted(issues, key=lambda issue: issue["end"], reverse=True)
+    for newer, older in zip(ordered, ordered[1:]):
+        if newer["end"] == older["end"]:
+            raise ValueError(f'刊期重复，请检查 {newer["slug"]} 和 {older["slug"]}')
+    return ordered
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--release-url", help="检查全部信源并生成正式分享地址，不会部署")
@@ -276,7 +298,7 @@ def main():
             parser.error("请使用不含查询参数或锚点的网站根地址")
         site_url = link(args.release_url.rstrip("/") + "/")
     issues = []
-    for folder in sorted((ROOT / "issues").iterdir(), reverse=True):
+    for folder in (ROOT / "issues").iterdir():
         if folder.name.startswith(".") or not folder.is_dir():
             continue
         if folder.is_symlink() or (folder / "issue.json").is_symlink():
@@ -291,6 +313,10 @@ def main():
                 print(f"提示 {folder.name} {SECTIONS[key][1]} 原始链接未补齐")
     if not issues:
         parser.error("请先在 issues/ 中添加一期内容")
+    try:
+        issues = order_issues(issues)
+    except ValueError as error:
+        parser.error(str(error))
     dest = ROOT / "dist"
     if dest.exists() and (dest.is_symlink() or not (dest / ".nojekyll").exists()):
         parser.error("dist 不是本项目的构建目录，请检查文件")

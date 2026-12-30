@@ -1,6 +1,10 @@
 {
-  "start": "2026-12-09",
-  "end": "2026-12-15",
+  "start": "2026-12-07",
+  "end": "2026-12-13",
+  "cover_dates": {
+    "start": "2026-12-09",
+    "end": "2026-12-15"
+  },
   "cover": "cover.png",
   "news": {
     "title": "Google 发布多模态评分模型 Gemini Decision 2",

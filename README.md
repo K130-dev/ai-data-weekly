@@ -4,11 +4,11 @@
 
 [在线阅读](https://k130-dev.github.io/ai-data-weekly/) · [往期归档](https://k130-dev.github.io/ai-data-weekly/archive/) · [Codex 维护约定](AGENTS.md)
 
-点击标题可打开高清信息图，每篇下方的参考资料可追溯到原始报道、机构声明和研究项目。
+点击标题可打开高清信息图，每篇下方的参考资料可追溯到原始报道、机构声明和研究项目。刊期按周一至周日记录，早期封面保留原日期。
 
-## 2026.12.30 ｜ OiiOii 视频模型盲测，HappyWan 两榜第一
+## 2026.12.28 — 2027.01.03 ｜ OiiOii 视频模型盲测，HappyWan 两榜第一
 
-[<img src="./issues/2026-12-30/cover.png" width="520" alt="12 月 30 日刊封面，OiiOii 视频模型盲测与 Manus 跨任务模型评测">](./issues/2026-12-30/cover.png)
+[<img src="./issues/2026-12-30/cover.png" width="520" alt="2026.12.28 — 2027.01.03 周刊封面，OiiOii 视频模型盲测与 Manus 跨任务模型评测">](./issues/2026-12-30/cover.png)
 
 ### 行业 · [OiiOii 发布视频模型盲测榜单](./issues/2026-12-30/news.png)
 
@@ -24,9 +24,9 @@
 
 ---
 
-## 2026.12.25 ｜ 谁在为 OpenAI 做外部评测？
+## 2026.12.21 — 12.27 ｜ 谁在为 OpenAI 做外部评测？
 
-[<img src="./issues/2026-12-25/cover.png" width="520" alt="12 月 25 日刊封面，OpenAI 外部评测与 Snorkel AI 专家质检">](./issues/2026-12-25/cover.png)
+[<img src="./issues/2026-12-25/cover.png" width="520" alt="2026.12.21 — 12.27 周刊封面，OpenAI 外部评测与 Snorkel AI 专家质检">](./issues/2026-12-25/cover.png)
 
 ### 行业 · [OpenAI 外部评测的 8 家机构如何分工？](./issues/2026-12-25/news.png)
 
@@ -42,9 +42,9 @@
 
 ---
 
-## 2026.12.19 ｜ 两大 AI 数据商撤出中国
+## 2026.12.14 — 12.20 ｜ 两大 AI 数据商撤出中国
 
-[<img src="./issues/2026-12-19/cover.png" width="520" alt="12 月 19 日刊封面，Surge AI 与 Mercor 的退出安排及 NVIDIA 视频生成测评">](./issues/2026-12-19/cover.png)
+[<img src="./issues/2026-12-19/cover.png" width="520" alt="2026.12.14 — 12.20 周刊封面，Surge AI 与 Mercor 的退出安排及 NVIDIA 视频生成测评">](./issues/2026-12-19/cover.png)
 
 ### 行业 · [Surge AI 与 Mercor 披露了哪些退出安排？](./issues/2026-12-19/news.png)
 
@@ -60,9 +60,9 @@
 
 ---
 
-## 2026.12.15 ｜ Google 发布 Gemini Decision 2
+## 2026.12.07 — 12.13 ｜ Google 发布 Gemini Decision 2
 
-[<img src="./issues/2026-12-15/cover.png" width="520" alt="12 月 15 日刊封面，Gemini Decision 2 多模态评分与第一视角视频筛选">](./issues/2026-12-15/cover.png)
+[<img src="./issues/2026-12-15/cover.png" width="520" alt="2026.12.07 — 12.13 周刊封面，Gemini Decision 2 多模态评分与第一视角视频筛选">](./issues/2026-12-15/cover.png)
 
 ### 行业 · [Google 发布多模态评分模型 Gemini Decision 2](./issues/2026-12-15/news.png)
 
@@ -78,9 +78,9 @@
 
 ---
 
-## 2026.12.08 ｜ AI 训练岗位，前五家平台占四成
+## 2026.11.30 — 12.06 ｜ AI 训练岗位，前五家平台占四成
 
-[<img src="./issues/2026-12-08/cover.png" width="520" alt="12 月 8 日刊封面，AI 训练岗位分布与 Seedream 5.5 图像质量评测">](./issues/2026-12-08/cover.png)
+[<img src="./issues/2026-12-08/cover.png" width="520" alt="2026.11.30 — 12.06 周刊封面，AI 训练岗位分布与 Seedream 5.5 图像质量评测">](./issues/2026-12-08/cover.png)
 
 ### 行业 · [11 月底，59 家平台共有 4,621 个 AI 训练岗位在招](./issues/2026-12-08/news.png)
 
@@ -115,15 +115,15 @@ python3 -m http.server 4173 --directory dist --bind 127.0.0.1
 
 向 Codex 提供当期三张正式原图、刊期、两篇标题和对应原文链接即可。标题和日期在图中清晰可见时可直接从图中核对。以下是手工更新步骤。
 
-1. 按封面结束日期新建 `issues/YYYY-MM-DD/`。放入三张原件，保留文件格式。可使用 PNG、JPEG、WebP。
+1. 每期从周一（`start`）到同一周的周日（`end`），共 7 天。按该周日新建 `issues/YYYY-MM-DD/`。放入三张原件，保留文件格式。可使用 PNG、JPEG、WebP。
 2. 在同一目录建立 UTF-8 编码的 `issue.json`。参考已有清单或下方字段示例。示例中的虚拟地址仅用于说明格式。
-3. 运行构建和测试。首页只展示最新一期。「往期归档」按年份收录全部刊物，并按结束日期倒序排列。每期拥有独立的 `issues/YYYY-MM-DD/` 地址。
+3. 运行构建和测试。首页只展示最新一期。「往期归档」按周日所在年份收录刊物，并按结束日期倒序排列。每期拥有独立的 `issues/YYYY-MM-DD/` 地址。
 4. 对照正式图核实目录标题、信源和无障碍描述。在手机和电脑检查显示及高清阅读。发布另行确认。
 
 ```json
 {
-  "start": "2000-01-01",
-  "end": "2000-01-07",
+  "start": "2000-01-03",
+  "end": "2000-01-09",
   "cover": "cover.png",
   "news": {
     "title": "新闻图中的标题",
@@ -145,6 +145,8 @@ python3 -m http.server 4173 --directory dist --bind 127.0.0.1
   }
 }
 ```
+
+2026 年 12 月已发布的五期另存 `cover_dates`，其中 `start` 和 `end` 记录原封面日期。旧目录和永久地址沿用原封面结束日，网站显示、排序和归档使用外层刊期。新刊直接使用周一至周日的日期，无需填写 `cover_dates`。
 
 每篇的 `companies` 只列报道或研究的主体公司，使用统一的标准名称。文中提及的客户、合作机构、对比对象和信源媒体不自动收录。没有明确主体时可省略。
 

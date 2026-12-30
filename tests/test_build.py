@@ -19,7 +19,7 @@ class IssueTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
 
-    def fixture(self, start="2000-01-01", end="2000-01-07"):
+    def fixture(self, start="2000-01-03", end="2000-01-09"):
         folder = self.root / end
         folder.mkdir()
         data = {"start": start, "end": end, "cover": "cover.png"}
@@ -40,7 +40,7 @@ class IssueTests(unittest.TestCase):
     def test_one_issue(self):
         folder, _ = self.fixture()
         issue = build.read_issue(folder)
-        self.assertIn('href="issues/2000-01-07/#news"', build.home(issue))
+        self.assertIn('href="issues/2000-01-09/#news"', build.home(issue))
         self.assertNotIn("下一期", build.reader([issue], 0))
         self.assertNotIn("上一期", build.reader([issue], 0))
         self.assertEqual(build.filter_panel([issue], "topics", {}), "")
@@ -129,6 +129,34 @@ class IssueTests(unittest.TestCase):
         self.save(folder, data)
         with self.assertRaises(ValueError):
             build.read_issue(folder, strict=True)
+
+    def test_issue_must_cover_one_monday_to_sunday_week(self):
+        for start, end in (("2000-01-04", "2000-01-10"), ("2000-01-03", "2000-01-08"),
+                           ("2000-01-03", "2000-01-16")):
+            with self.subTest(start=start, end=end):
+                folder, _ = self.fixture(start, end)
+                with self.assertRaisesRegex(ValueError, "周一"):
+                    build.read_issue(folder)
+
+    def test_corrected_week_preserves_links_and_uses_sunday_for_archive(self):
+        folder, data = self.fixture("2026-12-24", "2026-12-30")
+        data["cover_dates"] = {"start": data["start"], "end": data["end"]}
+        data.update(start="2026-12-28", end="2027-01-03")
+        self.save(folder, data)
+        issue = build.read_issue(folder)
+        previous = build.read_issue(self.fixture("2026-12-21", "2026-12-27")[0])
+        issues = build.order_issues([previous, issue])
+        build.build(self.root, issues, "https://example.org/weekly/")
+        for path in ("index.html", "archive/index.html", "issues/2026-12-30/index.html"):
+            html = (self.root / path).read_text()
+            self.assertIn("2026.12.28 — 2027.01.03", html)
+            self.assertIn("issues/2026-12-30/", html)
+            self.assertNotIn("issues/2027-01-03/", html)
+        archive = (self.root / "archive/index.html").read_text()
+        self.assertLess(archive.index("<h2>2027"), archive.index("<h2>2026"))
+        duplicate = build.read_issue(self.fixture("2026-12-28", "2027-01-03")[0])
+        with self.assertRaisesRegex(ValueError, "刊期重复"):
+            build.order_issues([issue, duplicate])
 
     def test_invalid_inputs(self):
         folder, data = self.fixture()
