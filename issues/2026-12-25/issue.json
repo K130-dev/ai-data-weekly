@@ -29,7 +29,7 @@
       "OpenAI"
     ],
     "topics": [
-      "测评"
+      "模型测评"
     ]
   },
   "research": {
@@ -47,7 +47,7 @@
       "Snorkel AI"
     ],
     "topics": [
-      "质检"
+      "数据质检"
     ]
   }
 }
