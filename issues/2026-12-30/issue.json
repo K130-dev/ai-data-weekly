@@ -1,0 +1,46 @@
+{
+  "start": "2026-12-24",
+  "end": "2026-12-30",
+  "cover": "cover.png",
+  "news": {
+    "title": "OiiOii 发布视频模型盲测榜单",
+    "summary": "14 款模型参与盲测。12 月 30 日，HappyWan 在品牌广告榜和电商榜均列第一。",
+    "image": "news.png",
+    "alt": "用户对比同一提示词生成的两条匿名视频，先选出更喜欢的一条，再分项投票。12 月 30 日榜单中，HappyWan 和 Seedance 2.6 的品牌广告总分分别为 1215 和 1187，电商总分分别为 1294 和 1207。电商榜上，HappyWan 的语义理解胜率高出 18.2 个百分点，Seedance 2.6 的画面质量胜率高出 16.7 个百分点。分项胜率并非两款模型直接对战的胜率。",
+    "sources": [
+      {
+        "name": "OiiOii 官方模型竞技场及排行榜",
+        "url": "https://www.oiioii.ai/zh/arena"
+      },
+      {
+        "name": "爱范儿｜AI 视频模型太多不会选？OiiOii 模型竞技场做了个「大众点评」",
+        "url": "https://www.ifanr.com/1701115"
+      }
+    ],
+    "companies": [
+      "OiiOii"
+    ],
+    "topics": [
+      "测评",
+      "视频生成"
+    ]
+  },
+  "research": {
+    "title": "Manus 如何跨任务评测模型？",
+    "summary": "把用户要求拆成独立评分项，再用幻灯片投票和视频下载记录检验离线评分。",
+    "image": "research.png",
+    "alt": "Manus 将幻灯片的版式与数字准确性分开评分，将视频的指令遵循与素材保真分开判断。对比 14 款模型的幻灯片设计排名，91 对中有 74 对与公众投票排序一致，一致率为 81.3%。在 2,017 个已交付的视频任务中，两款模型共用同一视频生成器，盲评得分较高的模型交付后 48 小时内的下载率为 76.3%，另一款为 66.8%。",
+    "sources": [
+      {
+        "name": "Manus 官方技术博客｜Manus 如何跨任务评估模型",
+        "url": "https://manus.im/zh-cn/blog/how-manus-evaluates-models-across-tasks"
+      }
+    ],
+    "companies": [
+      "Manus"
+    ],
+    "topics": [
+      "测评"
+    ]
+  }
+}

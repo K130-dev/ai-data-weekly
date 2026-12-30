@@ -6,6 +6,24 @@
 
 点击标题可打开高清信息图，每篇下方的参考资料可追溯到原始报道、机构声明和研究项目。
 
+## 2026.12.30 ｜ OiiOii 视频模型盲测，HappyWan 两榜第一
+
+[<img src="./issues/2026-12-30/cover.png" width="520" alt="12 月 30 日刊封面，OiiOii 视频模型盲测与 Manus 跨任务模型评测">](./issues/2026-12-30/cover.png)
+
+### 行业 · [OiiOii 发布视频模型盲测榜单](./issues/2026-12-30/news.png)
+
+14 款模型参与盲测。12 月 30 日，HappyWan 在品牌广告榜和电商榜均列第一。拆开看电商榜的分项胜率，HappyWan 在语义理解上领先 Seedance 2.6，后者在画面质量上更胜一筹。
+
+[OiiOii 官方模型竞技场及排行榜](https://www.oiioii.ai/zh/arena) · [爱范儿｜AI 视频模型太多不会选？OiiOii 模型竞技场做了个「大众点评」](https://www.ifanr.com/1701115)
+
+### 技术 · [Manus 如何跨任务评测模型？](./issues/2026-12-30/research.png)
+
+幻灯片排版清楚，却把财报里的 12% 写成了 21%，该怎么打分？Manus 把用户要求拆成独立评分项，再用公众投票和视频下载记录检验离线评分。
+
+[Manus 官方技术博客｜Manus 如何跨任务评估模型](https://manus.im/zh-cn/blog/how-manus-evaluates-models-across-tasks)
+
+---
+
 ## 2026.12.25 ｜ 谁在为 OpenAI 做外部评测？
 
 [<img src="./issues/2026-12-25/cover.png" width="520" alt="12 月 25 日刊封面，OpenAI 外部评测与 Snorkel AI 专家质检">](./issues/2026-12-25/cover.png)
